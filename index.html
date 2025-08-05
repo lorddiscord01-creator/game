@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jornada para a Irlanda - Sistema de Progressão</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header com informações do jogador -->
+        <header class="player-header">
+            <div class="player-info">
+                <div class="player-name">
+                    <h1>Igor - Aventureiro</h1>
+                    <div class="player-level">
+                        <span class="level-text">Nível</span>
+                        <span class="level-number" id="playerLevel">1</span>
+                    </div>
+                </div>
+                <div class="xp-container">
+                    <div class="xp-bar">
+                        <div class="xp-fill" id="xpFill"></div>
+                        <div class="xp-particles"></div>
+                    </div>
+                    <div class="xp-text">
+                        <span id="currentXP">0</span> / <span id="maxXP">100</span> XP
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Relógio e Data de Brasília -->
+            <div class="time-info">
+                <div class="clock-container">
+                    <div class="clock-icon">🕐</div>
+                    <div class="clock-display">
+                        <div class="time" id="brasiliaTime">00:00:00</div>
+                        <div class="date" id="brasiliaDate">Segunda, 5 de Agosto</div>
+                        <div class="timezone">Brasília (GMT-3)</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="objective-banner">
+                <div class="objective-icon">🍀</div>
+                <div class="objective-text">
+                    <span class="objective-title">Objetivo Final</span>
+                    <span class="objective-desc">Trabalhar na Irlanda</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Área principal com avatar e status -->
+        <main class="main-content">
+            <div class="character-section">
+                <div class="character-container">
+                    <div class="character-avatar" id="characterAvatar">
+                        <img src="optimized_images/avatar_iniciante_transparent.webp" alt="Avatar do Personagem" id="avatarImage">
+                        <div class="character-aura" id="characterAura"></div>
+                    </div>
+                    <div class="character-phase" id="characterPhase">
+                        <span class="phase-title">Fase Atual</span>
+                        <span class="phase-name">Estabilização</span>
+                        <span class="phase-desc">Primeiros 30 dias</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="status-section">
+                <h2 class="section-title">Status do Aventureiro</h2>
+                <div class="status-grid">
+                    <div class="status-card health">
+                        <div class="status-icon">
+                            <img src="optimized_images/icone_saude_fisica.webp" alt="Saúde Física">
+                        </div>
+                        <div class="status-info">
+                            <h3>Saúde Física</h3>
+                            <div class="status-bar">
+                                <div class="status-fill" data-value="75"></div>
+                            </div>
+                            <span class="status-value">75/100</span>
+                        </div>
+                    </div>
+
+                    <div class="status-card mental">
+                        <div class="status-icon">
+                            <img src="optimized_images/icone_saude_mental.webp" alt="Saúde Mental">
+                        </div>
+                        <div class="status-info">
+                            <h3>Saúde Mental</h3>
+                            <div class="status-bar">
+                                <div class="status-fill" data-value="60"></div>
+                            </div>
+                            <span class="status-value">60/100</span>
+                        </div>
+                    </div>
+
+                    <div class="status-card career">
+                        <div class="status-icon">
+                            <img src="optimized_images/icone_carreira.webp" alt="Carreira">
+                        </div>
+                        <div class="status-info">
+                            <h3>Carreira</h3>
+                            <div class="status-bar">
+                                <div class="status-fill" data-value="25"></div>
+                            </div>
+                            <span class="status-value">25/100</span>
+                        </div>
+                    </div>
+
+                    <div class="status-card finance">
+                        <div class="status-icon">
+                            <img src="optimized_images/icone_financas.webp" alt="Finanças">
+                        </div>
+                        <div class="status-info">
+                            <h3>Finanças</h3>
+                            <div class="status-bar">
+                                <div class="status-fill" data-value="15"></div>
+                            </div>
+                            <span class="status-value">15/100</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Seção de missões diárias -->
+        <section class="daily-missions">
+            <h2 class="section-title">Missões Diárias</h2>
+            <div class="missions-container">
+                <div class="mission-item" data-xp="10">
+                    <div class="mission-checkbox">
+                        <input type="checkbox" id="mission1">
+                        <label for="mission1"></label>
+                    </div>
+                    <div class="mission-info">
+                        <h4>Acordar no horário (6:00)</h4>
+                        <span class="mission-xp">+10 XP</span>
+                    </div>
+                </div>
+
+                <div class="mission-item" data-xp="15">
+                    <div class="mission-checkbox">
+                        <input type="checkbox" id="mission2">
+                        <label for="mission2"></label>
+                    </div>
+                    <div class="mission-info">
+                        <h4>Exercitar-se (mínimo 30 min)</h4>
+                        <span class="mission-xp">+15 XP</span>
+                    </div>
+                </div>
+
+                <div class="mission-item" data-xp="20">
+                    <div class="mission-checkbox">
+                        <input type="checkbox" id="mission3">
+                        <label for="mission3"></label>
+                    </div>
+                    <div class="mission-info">
+                        <h4>Enviar pelo menos 3 currículos</h4>
+                        <span class="mission-xp">+20 XP</span>
+                    </div>
+                </div>
+
+                <div class="mission-item" data-xp="10">
+                    <div class="mission-checkbox">
+                        <input type="checkbox" id="mission4">
+                        <label for="mission4"></label>
+                    </div>
+                    <div class="mission-info">
+                        <h4>Ler 10 páginas</h4>
+                        <span class="mission-xp">+10 XP</span>
+                    </div>
+                </div>
+
+                <div class="mission-item" data-xp="10">
+                    <div class="mission-checkbox">
+                        <input type="checkbox" id="mission5">
+                        <label for="mission5"></label>
+                    </div>
+                    <div class="mission-info">
+                        <h4>Beber 3L de água</h4>
+                        <span class="mission-xp">+10 XP</span>
+                    </div>
+                </div>
+
+                <div class="mission-item" data-xp="15">
+                    <div class="mission-checkbox">
+                        <input type="checkbox" id="mission6">
+                        <label for="mission6"></label>
+                    </div>
+                    <div class="mission-info">
+                        <h4>Anotar no diário</h4>
+                        <span class="mission-xp">+15 XP</span>
+                    </div>
+                </div>
+
+                <div class="mission-item" data-xp="20">
+                    <div class="mission-checkbox">
+                        <input type="checkbox" id="mission7">
+                        <label for="mission7"></label>
+                    </div>
+                    <div class="mission-info">
+                        <h4>Manter NoFap</h4>
+                        <span class="mission-xp">+20 XP</span>
+                    </div>
+                </div>
+
+                <div class="mission-item" data-xp="10">
+                    <div class="mission-checkbox">
+                        <input type="checkbox" id="mission8">
+                        <label for="mission8"></label>
+                    </div>
+                    <div class="mission-info">
+                        <h4>Dormir no horário (22:00)</h4>
+                        <span class="mission-xp">+10 XP</span>
+                    </div>
+                </div>
+
+                <!-- Novas Missões -->
+                <div class="mission-item" data-xp="8">
+                    <div class="mission-checkbox">
+                        <input type="checkbox" id="mission9">
+                        <label for="mission9"></label>
+                    </div>
+                    <div class="mission-info">
+                        <h4>Escovar os dentes 3x</h4>
+                        <span class="mission-xp">+8 XP</span>
+                    </div>
+                </div>
+
+                <div class="mission-item" data-xp="12">
+                    <div class="mission-checkbox">
+                        <input type="checkbox" id="mission10">
+                        <label for="mission10"></label>
+                    </div>
+                    <div class="mission-info">
+                        <h4>Skin care</h4>
+                        <span class="mission-xp">+12 XP</span>
+                    </div>
+                </div>
+
+                <div class="mission-item" data-xp="5">
+                    <div class="mission-checkbox">
+                        <input type="checkbox" id="mission11">
+                        <label for="mission11"></label>
+                    </div>
+                    <div class="mission-info">
+                        <h4>Mewing (30 min)</h4>
+                        <span class="mission-xp">+5 XP</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sistema de Tarefas Personalizadas -->
+            <div class="custom-tasks-section">
+                <div class="custom-tasks-header">
+                    <h3>📝 Tarefas Personalizadas</h3>
+                    <button onclick="openCustomTaskModal()" class="add-task-btn">➕ Adicionar Tarefa</button>
+                </div>
+                <div id="customTasksList" class="custom-tasks-list">
+                    <!-- Tarefas personalizadas serão inseridas aqui -->
+                </div>
+            </div>
+        </section>
+        <!-- Controles de Música -->
+        <section class="music-controls">
+            <h2>🎵 Trilha Sonora</h2>
+            <div class="music-player">
+                <div class="music-info">
+                    <div class="music-title">BIOS - Zorrovian</div>
+                    <div class="music-subtitle">Drum & Bass • 2024</div>
+                </div>
+                <div class="music-buttons">
+                    <button id="playPauseBtn" class="music-btn play" onclick="toggleMusic()">
+                        <span class="play-icon">▶️</span>
+                        <span class="pause-icon" style="display: none;">⏸️</span>
+                    </button>
+                    <div class="volume-control">
+                        <span>🔊</span>
+                        <input type="range" id="volumeSlider" min="0" max="100" value="50" onchange="changeVolume(this.value)">
+                    </div>
+                </div>
+            </div>
+            <audio id="backgroundMusic" loop>
+                <source src="optimized_music.mp3" type="audio/mpeg">
+                Seu navegador não suporta áudio.
+            </audio>
+        </section>
+
+        <!-- Sistema de Diário -->
+        <section class="diary-system">
+            <h2>📖 Diário da Jornada</h2>
+            <div class="diary-container">
+                <div class="diary-entry">
+                    <div class="diary-header">
+                        <h3>Entrada de Hoje</h3>
+                        <span id="diaryDate" class="diary-date"></span>
+                    </div>
+                    <textarea id="diaryText" placeholder="Como foi seu dia? Quais foram seus desafios e conquistas? Reflita sobre sua jornada..."></textarea>
+                    <div class="diary-actions">
+                        <button onclick="saveDiaryEntry()" class="diary-btn save">💾 Salvar</button>
+                        <button onclick="toggleDiaryHistory()" class="diary-btn history">📚 Histórico</button>
+                    </div>
+                </div>
+                <div id="diaryHistory" class="diary-history">
+                    <h3>Histórico de Entradas</h3>
+                    <div id="diaryHistoryList" class="diary-history-list">
+                        <div class="no-entries">Nenhuma entrada ainda</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sistema de Carteira -->
+        <section class="wallet-system">
+            <h2>💰 Carteira Digital</h2>
+            <div class="wallet-container">
+                <div class="wallet-balance">
+                    <div class="balance-display">
+                        <span class="currency">R$</span>
+                        <span class="amount" id="walletBalance">0,00</span>
+                    </div>
+                    <div class="balance-label">Saldo Atual</div>
+                </div>
+                
+                <div class="wallet-actions">
+                    <button class="wallet-btn add-money" onclick="openWalletModal('add')">
+                        <span class="btn-icon">➕</span>
+                        Adicionar
+                    </button>
+                    <button class="wallet-btn remove-money" onclick="openWalletModal('remove')">
+                        <span class="btn-icon">➖</span>
+                        Remover
+                    </button>
+                    <button class="wallet-btn view-history" onclick="toggleWalletHistory()">
+                        <span class="btn-icon">📊</span>
+                        Histórico
+                    </button>
+                </div>
+            </div>
+            
+            <div class="wallet-history" id="walletHistory">
+                <h3>Histórico de Transações</h3>
+                <div class="history-list" id="historyList">
+                    <div class="no-transactions">Nenhuma transação ainda</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calendário -->
+        <section class="calendar-section">
+            <h2 class="section-title">📅 Calendário da Jornada</h2>
+            <div class="calendar-container">
+                <div class="calendar-header">
+                    <button class="calendar-nav" onclick="changeMonth(-1)">‹</button>
+                    <div class="calendar-title">
+                        <span id="currentMonth">Agosto</span>
+                        <span id="currentYear">2025</span>
+                    </div>
+                    <button class="calendar-nav" onclick="changeMonth(1)">›</button>
+                </div>
+                
+                <div class="calendar-grid">
+                    <div class="calendar-weekdays">
+                        <div class="weekday">Dom</div>
+                        <div class="weekday">Seg</div>
+                        <div class="weekday">Ter</div>
+                        <div class="weekday">Qua</div>
+                        <div class="weekday">Qui</div>
+                        <div class="weekday">Sex</div>
+                        <div class="weekday">Sáb</div>
+                    </div>
+                    <div class="calendar-days" id="calendarDays">
+                        <!-- Dias serão gerados pelo JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="calendar-legend">
+                    <div class="legend-item">
+                        <div class="legend-color completed"></div>
+                        <span>Dia Completo</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color partial"></div>
+                        <span>Parcialmente Completo</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color today"></div>
+                        <span>Hoje</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Missões Mensais -->
+        <section class="monthly-missions">
+            <h2 class="section-title">📅 Missões Mensais - Agosto 2025</h2>
+            <div class="missions-container">
+                <div class="mission-item monthly" data-xp="100">
+                    <div class="mission-checkbox">
+                        <input type="checkbox" id="monthlyMission1">
+                        <label for="monthlyMission1"></label>
+                    </div>
+                    <div class="mission-info">
+                        <h4>Conseguir um emprego</h4>
+                        <p>Objetivo principal da fase de estabilização</p>
+                        <span class="mission-xp">+100 XP</span>
+                    </div>
+                </div>
+
+                <div class="mission-item monthly" data-xp="75">
+                    <div class="mission-checkbox">
+                        <input type="checkbox" id="monthlyMission2">
+                        <label for="monthlyMission2"></label>
+                    </div>
+                    <div class="mission-info">
+                        <h4>Estabelecer rotina sólida</h4>
+                        <p>Manter horários de sono, alimentação e exercícios</p>
+                        <span class="mission-xp">+75 XP</span>
+                    </div>
+                </div>
+
+                <div class="mission-item monthly" data-xp="50">
+                    <div class="mission-checkbox">
+                        <input type="checkbox" id="monthlyMission3">
+                        <label for="monthlyMission3"></label>
+                    </div>
+                    <div class="mission-info">
+                        <h4>Iniciar poupança</h4>
+                        <p>Ter controle total dos gastos e começar a poupar</p>
+                        <span class="mission-xp">+50 XP</span>
+                    </div>
+                </div>
+
+                <div class="mission-item monthly" data-xp="50">
+                    <div class="mission-checkbox">
+                        <input type="checkbox" id="monthlyMission4">
+                        <label for="monthlyMission4"></label>
+                    </div>
+                    <div class="mission-info">
+                        <h4>Adaptar-se à casa do pai</h4>
+                        <p>Reconstruir confiança familiar</p>
+                        <span class="mission-xp">+50 XP</span>
+                    </div>
+                </div>
+
+                <div class="mission-item monthly" data-xp="40">
+                    <div class="mission-checkbox">
+                        <input type="checkbox" id="monthlyMission5">
+                        <label for="monthlyMission5"></label>
+                    </div>
+                    <div class="mission-info">
+                        <h4>Iniciar curso online</h4>
+                        <p>Aprender nova habilidade ou idioma</p>
+                        <span class="mission-xp">+40 XP</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Missões Anuais -->
+        <section class="yearly-missions">
+            <h2 class="section-title">🎯 Missões Anuais - 2025</h2>
+            <div class="missions-container">
+                <div class="mission-item yearly" data-xp="500">
+                    <div class="mission-checkbox">
+                        <input type="checkbox" id="yearlyMission1">
+                        <label for="yearlyMission1"></label>
+                    </div>
+                    <div class="mission-info">
+                        <h4>Estar empregado com renda estável</h4>
+                        <p>Base para toda a jornada de crescimento</p>
+                        <span class="mission-xp">+500 XP</span>
+                    </div>
+                </div>
+
+                <div class="mission-item yearly" data-xp="400">
+                    <div class="mission-checkbox">
+                        <input type="checkbox" id="yearlyMission2">
+                        <label for="yearlyMission2"></label>
+                    </div>
+                    <div class="mission-info">
+                        <h4>Ter rotina de saúde consolidada</h4>
+                        <p>Saúde física e mental em dia</p>
+                        <span class="mission-xp">+400 XP</span>
+                    </div>
+                </div>
+
+                <div class="mission-item yearly" data-xp="300">
+                    <div class="mission-checkbox">
+                        <input type="checkbox" id="yearlyMission3">
+                        <label for="yearlyMission3"></label>
+                    </div>
+                    <div class="mission-info">
+                        <h4>Reserva de emergência (6 meses)</h4>
+                        <p>Segurança financeira estabelecida</p>
+                        <span class="mission-xp">+300 XP</span>
+                    </div>
+                </div>
+
+                <div class="mission-item yearly" data-xp="250">
+                    <div class="mission-checkbox">
+                        <input type="checkbox" id="yearlyMission4">
+                        <label for="yearlyMission4"></label>
+                    </div>
+                    <div class="mission-info">
+                        <h4>Reconstruir confiança familiar</h4>
+                        <p>Relacionamentos saudáveis e apoio</p>
+                        <span class="mission-xp">+250 XP</span>
+                    </div>
+                </div>
+
+                <div class="mission-item yearly" data-xp="200">
+                    <div class="mission-checkbox">
+                        <input type="checkbox" id="yearlyMission5">
+                        <label for="yearlyMission5"></label>
+                    </div>
+                    <div class="mission-info">
+                        <h4>Concluir 3 cursos/habilidades</h4>
+                        <p>Preparação para mercado internacional</p>
+                        <span class="mission-xp">+200 XP</span>
+                    </div>
+                </div>
+
+                <div class="mission-item yearly" data-xp="150">
+                    <div class="mission-checkbox">
+                        <input type="checkbox" id="yearlyMission6">
+                        <label for="yearlyMission6"></label>
+                    </div>
+                    <div class="mission-info">
+                        <h4>Organizar documentação</h4>
+                        <p>Passaporte e documentos para exterior</p>
+                        <span class="mission-xp">+150 XP</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mapa da jornada -->
+        <section class="journey-map">
+            <h2 class="section-title">Mapa da Jornada</h2>
+            <div class="map-container">
+                <div class="phase-node active" data-phase="1">
+                    <div class="node-icon">🏠</div>
+                    <div class="node-info">
+                        <h4>Estabilização</h4>
+                        <span>Primeiros 30 dias</span>
+                    </div>
+                </div>
+                
+                <div class="phase-connector"></div>
+                
+                <div class="phase-node locked" data-phase="2">
+                    <div class="node-icon">⚔️</div>
+                    <div class="node-info">
+                        <h4>Construção</h4>
+                        <span>Meses 2-6</span>
+                    </div>
+                </div>
+                
+                <div class="phase-connector"></div>
+                
+                <div class="phase-node locked" data-phase="3">
+                    <div class="node-icon">🚀</div>
+                    <div class="node-info">
+                        <h4>Expansão</h4>
+                        <span>Meses 7-18</span>
+                    </div>
+                </div>
+                
+                <div class="phase-connector"></div>
+                
+                <div class="phase-node locked" data-phase="4">
+                    <div class="node-icon">🍀</div>
+                    <div class="node-info">
+                        <h4>Irlanda</h4>
+                        <span>Ano 2+</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conquistas -->
+        <section class="achievements">
+            <h2 class="section-title">Conquistas</h2>
+            <div class="achievements-grid">
+                <div class="achievement-card unlocked">
+                    <div class="achievement-icon">🌟</div>
+                    <div class="achievement-info">
+                        <h4>Primeiro Passo</h4>
+                        <p>Completou a primeira missão diária</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card locked">
+                    <div class="achievement-icon">🔥</div>
+                    <div class="achievement-info">
+                        <h4>Streak de Fogo</h4>
+                        <p>Complete 7 dias consecutivos</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card locked">
+                    <div class="achievement-icon">💪</div>
+                    <div class="achievement-info">
+                        <h4>Guerreiro da Academia</h4>
+                        <p>Complete 30 treinos</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card locked">
+                    <div class="achievement-icon">📚</div>
+                    <div class="achievement-info">
+                        <h4>Devorador de Livros</h4>
+                        <p>Leia 1000 páginas</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card locked">
+                    <div class="achievement-icon">💼</div>
+                    <div class="achievement-info">
+                        <h4>Primeiro Emprego</h4>
+                        <p>Consiga seu primeiro trabalho</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card locked">
+                    <div class="achievement-icon">🍀</div>
+                    <div class="achievement-info">
+                        <h4>Sonho Irlandês</h4>
+                        <p>Chegue à Irlanda</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sistema de Waifus -->
+        <section class="waifu-collection">
+            <h2 class="section-title">💖 Coleção de Waifus</h2>
+            <div class="waifu-grid" id="waifuGrid">
+                <!-- Waifus serão inseridas aqui pelo JavaScript -->
+            </div>
+        </section>
+
+        <!-- Mensagem motivacional -->
+        <section class="motivation">
+            <div class="motivation-card">
+                <div class="motivation-icon">✨</div>
+                <div class="motivation-text">
+                    <h3>Mensagem do Dia</h3>
+                    <p id="dailyMessage">"A jornada de mil milhas começa com um único passo. Cada dia é uma oportunidade de se aproximar do seu sonho na Irlanda."</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Efeitos visuais -->
+    <div class="particles-bg">
+        <canvas id="particlesCanvas"></canvas>
+    </div>
+    <script src="particles.js"></script>
+    <div class="level-up-modal" id="levelUpModal">
+        <div class="modal-content">
+            <h2>LEVEL UP!</h2>
+            <div class="level-display">
+                <span id="newLevel">2</span>
+            </div>
+            <p>Parabéns! Você evoluiu!</p>
+            <button onclick="closeLevelUpModal()">Continuar</button>
+        </div>
+    </div>
+
+    <!-- Modal da Carteira -->
+    <div class="modal" id="walletModal">
+        <div class="modal-content wallet-modal">
+            <div class="modal-header">
+                <h3 id="walletModalTitle">Adicionar Dinheiro</h3>
+                <button class="modal-close" onclick="closeWalletModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="amount-input">
+                    <label for="amountInput">Valor (R$):</label>
+                    <input type="number" id="amountInput" placeholder="0,00" step="0.01" min="0">
+                </div>
+                <div class="description-input">
+                    <label for="descriptionInput">Descrição:</label>
+                    <input type="text" id="descriptionInput" placeholder="Ex: Salário, Compra, etc.">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn cancel" onclick="closeWalletModal()">Cancelar</button>
+                <button class="modal-btn confirm" onclick="processWalletTransaction()">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Tarefa Personalizada -->
+    <div class="modal" id="customTaskModal">
+        <div class="modal-content task-modal">
+            <div class="modal-header">
+                <h3>Criar Nova Tarefa</h3>
+                <button class="modal-close" onclick="closeCustomTaskModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="task-input">
+                    <label for="taskNameInput">Nome da Tarefa:</label>
+                    <input type="text" id="taskNameInput" placeholder="Ex: Estudar inglês, Meditar...">
+                </div>
+                <div class="task-input">
+                    <label for="taskXPInput">XP da Tarefa:</label>
+                    <input type="number" id="taskXPInput" placeholder="5" min="1" max="50" value="10">
+                </div>
+                <div class="task-input">
+                    <label for="taskDateInput">Data (opcional):</label>
+                    <input type="date" id="taskDateInput">
+                </div>
+                <div class="task-input">
+                    <label for="taskIconInput">Ícone:</label>
+                    <select id="taskIconInput">
+                        <option value="📚">📚 Estudos</option>
+                        <option value="🧘">🧘 Meditação</option>
+                        <option value="🎯">🎯 Meta</option>
+                        <option value="💼">💼 Trabalho</option>
+                        <option value="🏃">🏃 Exercício</option>
+                        <option value="🎨">🎨 Criativo</option>
+                        <option value="🔧">🔧 Habilidade</option>
+                        <option value="💡">💡 Ideia</option>
+                        <option value="⭐">⭐ Especial</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn cancel" onclick="closeCustomTaskModal()">Cancelar</button>
+                <button class="modal-btn confirm" onclick="createCustomTask()">Criar Tarefa</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
